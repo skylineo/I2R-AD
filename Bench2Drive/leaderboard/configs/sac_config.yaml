@@ -1,0 +1,82 @@
+# SAC Training Configuration for Bench2Drive
+# ============================================
+
+# Environment Settings
+host: "localhost"
+port: 2000
+traffic_manager_port: 8000
+traffic_manager_seed: 0
+timeout: 600.0
+gpu_rank: 0
+
+# Routes Configuration
+# Use the 220 Bench2Drive routes
+routes: "../data/bench2drive220.xml"
+routes_subset: ""  # Empty for all routes
+repetitions: 1  # Number of times to repeat each route
+
+# Training Settings
+num_actors: 1  # Number of parallel actor workers (set >1 for distributed training)
+max_train_steps: 1000000  # Total training steps
+random_steps: 5000  # Initial random exploration steps
+batch_size: 256  # Training batch size
+replay_capacity: 100000  # Replay buffer capacity
+learning_starts: 5000  # Steps before starting training
+updates_per_step: 1  # Gradient updates per environment step
+
+# Evaluation Settings
+eval_every: 10000  # Evaluate every N steps
+eval_episodes: 10  # Number of episodes per evaluation
+
+# Checkpointing
+checkpoint_every: 10000  # Save checkpoint every N steps
+checkpoint_dir: "./sac_checkpoints"
+resume_from: ""  # Path to checkpoint to resume from (empty for fresh start)
+
+# Logging
+log_dir: "./sac_logs"
+log_every: 100  # Log every N steps
+use_tensorboard: true
+
+# SAC Hyperparameters
+action_dim: 2  # [steer, throttle/brake]
+state_dim: 21  # Size of state vector
+image_channels: 18  # 6 cameras x 3 RGB channels
+hidden_dim: 256  # Hidden layer size
+gamma: 0.99  # Discount factor
+tau: 0.005  # Target network soft update coefficient
+alpha: 0.2  # Initial entropy temperature
+learnable_temperature: true  # Whether to learn alpha
+target_entropy: -2.0  # Target entropy for automatic tuning
+actor_lr: 3e-4  # Actor learning rate
+critic_lr: 3e-4  # Critic learning rate
+alpha_lr: 3e-4  # Alpha learning rate
+
+# Learning Rate Schedule
+use_lr_schedule: true
+lr_schedule_step: 500000  # Decay LR every N steps
+lr_schedule_gamma: 0.5  # LR decay factor
+
+# Environment Settings
+max_episode_steps: 4000  # Maximum steps per episode
+image_width: 224  # Camera image width
+image_height: 128  # Camera image height
+seed: 0  # Random seed
+debug: 0  # Debug level (0=off, 1=on)
+
+# Mode
+local_mode: true  # true for single-process, false for distributed
+
+# Curriculum Learning (Optional)
+# Uncomment to use curriculum learning
+# use_curriculum: true
+# curriculum_stages:
+#   - name: "easy"
+#     routes_subset: "Town01,Town02"
+#     max_steps: 50000
+#   - name: "medium"
+#     routes_subset: "Town03,Town04"
+#     max_steps: 100000
+#   - name: "hard"
+#     routes_subset: ""
+#     max_steps: 200000

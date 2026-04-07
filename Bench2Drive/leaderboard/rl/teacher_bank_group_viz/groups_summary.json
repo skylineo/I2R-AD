@@ -1,0 +1,57 @@
+{
+  "output_dir": "/home/tmp2/Bench2Drive/leaderboard/rl/teacher_bank_group_viz",
+  "views": {
+    "spat": {
+      "total": 3456,
+      "groups": {
+        "left": {
+          "count": 1152,
+          "final_x_mean": -4.852761745452881,
+          "final_y_mean": 9.733686447143555,
+          "final_x_min": -12.046777725219727,
+          "final_x_max": -0.505542516708374
+        },
+        "center": {
+          "count": 1152,
+          "final_x_mean": 0.0045990487560629845,
+          "final_y_mean": 11.39706039428711,
+          "final_x_min": -0.49970030784606934,
+          "final_x_max": 0.49984970688819885
+        },
+        "right": {
+          "count": 1152,
+          "final_x_mean": 4.336404800415039,
+          "final_y_mean": 10.029261589050293,
+          "final_x_min": 0.5015995502471924,
+          "final_x_max": 11.541095733642578
+        }
+      }
+    },
+    "temp": {
+      "total": 3456,
+      "groups": {
+        "left": {
+          "count": 1152,
+          "final_x_mean": -2.6954307556152344,
+          "final_y_mean": 6.730257034301758,
+          "final_x_min": -11.541095733642578,
+          "final_x_max": 0.5822235941886902
+        },
+        "center": {
+          "count": 1152,
+          "final_x_mean": -0.010047744028270245,
+          "final_y_mean": 7.5834197998046875,
+          "final_x_min": -2.1847422122955322,
+          "final_x_max": 1.5055687427520752
+        },
+        "right": {
+          "count": 1152,
+          "final_x_mean": 2.9253129959106445,
+          "final_y_mean": 7.080095291137695,
+          "final_x_min": -0.9165792465209961,
+          "final_x_max": 11.541095733642578
+        }
+      }
+    }
+  }
+}
